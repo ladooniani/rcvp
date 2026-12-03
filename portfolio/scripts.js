@@ -15,6 +15,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const copyFeedback = document.getElementById("copy-feedback");
   const copyImageLinkBtn = document.getElementById("copy-image-link");
   const copyImageFeedback = document.getElementById("copy-image-feedback");
+  const modalThumbsWrap = document.getElementById("modal-thumbs-wrap");
+  const modalThumbs = document.getElementById("modal-thumbs");
 
   let currentImages = [];
   let currentIndex = 0;
@@ -183,6 +185,126 @@ document.addEventListener("DOMContentLoaded", () => {
       });
   }
 
+  // ---------- Modal thumbnail strip ----------
+  function buildModalThumbs() {
+    if (!modalThumbs || !modalThumbsWrap) return;
+
+    modalThumbs.innerHTML = "";
+
+    if (!currentImages || currentImages.length === 0) {
+      modalThumbsWrap.classList.add("hidden");
+      return;
+    }
+
+    // Show strip only when there is more than one image
+    if (currentImages.length <= 1) {
+      modalThumbsWrap.classList.add("hidden");
+      return;
+    }
+
+    modalThumbsWrap.classList.remove("hidden");
+
+    currentImages.forEach((src, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "thumb-btn";
+      btn.setAttribute("role", "listitem");
+      btn.setAttribute(
+        "aria-label",
+        `View image ${i + 1} of ${currentImages.length}`,
+      );
+      btn.dataset.index = String(i);
+
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = "";
+      img.loading = "lazy";
+      img.draggable = false;
+      protectImage(img);
+
+      btn.appendChild(img);
+      modalThumbs.appendChild(btn);
+    });
+
+    // Center vs start: if content overflows, allow free scroll from left
+    requestAnimationFrame(() => {
+      if (!modalThumbs) return;
+      const overflows = modalThumbs.scrollWidth > modalThumbs.clientWidth + 4;
+      modalThumbs.classList.toggle("is-scrollable", overflows);
+    });
+  }
+
+  function updateActiveThumb(index) {
+    if (!modalThumbs) return;
+    const buttons = modalThumbs.querySelectorAll(".thumb-btn");
+    buttons.forEach((btn, i) => {
+      const active = i === index;
+      btn.classList.toggle("is-active", active);
+      if (active) {
+        btn.setAttribute("aria-current", "true");
+        // Keep active thumb visible in the strip
+        btn.scrollIntoView({
+          behavior: "smooth",
+          inline: "center",
+          block: "nearest",
+        });
+      } else {
+        btn.removeAttribute("aria-current");
+      }
+    });
+  }
+
+  function clearModalThumbs() {
+    if (modalThumbs) modalThumbs.innerHTML = "";
+    if (modalThumbsWrap) modalThumbsWrap.classList.add("hidden");
+  }
+
+  function showImage(index) {
+    if (currentImages.length === 0) return;
+    currentIndex =
+      ((index % currentImages.length) + currentImages.length) %
+      currentImages.length;
+    largeImage.src = currentImages[currentIndex];
+    largeImage.setAttribute("draggable", "false");
+    imageCounter.textContent = `${currentIndex + 1} / ${currentImages.length}`;
+    const showNav = currentImages.length > 1;
+    prevBtn.style.display = showNav ? "" : "none";
+    nextBtn.style.display = showNav ? "" : "none";
+
+    updateActiveThumb(currentIndex);
+
+    const filename = currentImages[currentIndex].split("/").pop();
+    updateUrl({
+      year: currentYearVal,
+      cat: currentCat,
+      img: filename,
+    });
+
+    const copyrightYearsEl = document.getElementById("copyright-years");
+    if (copyrightYearsEl && currentYearVal) {
+      const worksYear = currentYearVal;
+      const nowYear = new Date().getFullYear();
+      copyrightYearsEl.textContent =
+        worksYear === nowYear ? String(worksYear) : `${worksYear}–${nowYear}`;
+    }
+  }
+
+  function openModal(index) {
+    buildModalThumbs();
+    showImage(index);
+    modal.classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeModalFn() {
+    modal.classList.add("hidden");
+    largeImage.src = "";
+    imageCounter.textContent = "";
+    clearModalThumbs();
+    document.body.style.overflow = "";
+    updateUrl({ year: currentYearVal, cat: currentCat });
+  } 
+  /*
   function showImage(index) {
     if (currentImages.length === 0) return;
     currentIndex =
@@ -223,7 +345,7 @@ document.addEventListener("DOMContentLoaded", () => {
     imageCounter.textContent = "";
     document.body.style.overflow = "";
     updateUrl({ year: currentYearVal, cat: currentCat });
-  }
+  }*/
 
   // ---------- Events ----------
   yearSelect.addEventListener("change", (e) => {
@@ -279,7 +401,60 @@ document.addEventListener("DOMContentLoaded", () => {
     handleSideTap(e);
   });
 
-  prevBtn.addEventListener("click", (e) => {
+    prevBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    showImage(currentIndex - 1);
+  });
+
+  nextBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    showImage(currentIndex + 1);
+  });
+
+  closeModal.addEventListener("click", (e) => {
+    e.stopPropagation();
+    closeModalFn();
+  });
+
+  // Thumbnail strip: click / tap selects image
+  if (modalThumbs) {
+    modalThumbs.addEventListener("click", (e) => {
+      const btn = e.target.closest(".thumb-btn");
+      if (!btn) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const idx = parseInt(btn.dataset.index, 10);
+      if (!isNaN(idx)) showImage(idx);
+    });
+
+    // Prevent context menu / drag on thumbs
+    modalThumbs.addEventListener("contextmenu", (e) => e.preventDefault());
+  }
+
+  // Tapping modal background / content also navigates by side of screen
+  // (close via × button, Escape, or swipe still available)
+  // Ignore clicks that originate from the thumbnail strip or controls
+  modal.addEventListener("click", (e) => {
+    if (
+      e.target.closest("#modal-thumbs-wrap") ||
+      e.target.closest("#modal-controls") ||
+      e.target.closest("#close-modal") ||
+      e.target.closest("#prev-image") ||
+      e.target.closest("#next-image")
+    ) {
+      return;
+    }
+    if (
+      e.target === modal ||
+      e.target.classList.contains("modal-content") ||
+      e.target === imageCounter ||
+      e.target.closest("#image-copyright")
+    ) {
+      e.stopPropagation();
+      handleSideTap(e);
+    }
+  });
+  /*prevBtn.addEventListener("click", (e) => {
     e.stopPropagation();
     showImage(currentIndex - 1);
   });
@@ -307,7 +482,7 @@ document.addEventListener("DOMContentLoaded", () => {
       handleSideTap(e);
     }
   });
-
+*/
   document.addEventListener("keydown", (e) => {
     if (modal.classList.contains("hidden")) return;
     if (e.key === "Escape") {

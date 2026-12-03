@@ -256,3 +256,110 @@ section.py-32 .md\:w-2\/3 a:hover {
     max-height: calc(100% - 1.5rem) !important;
   }
 }
+
+/* ============================================================
+   MODAL THUMBNAIL STRIP – under main image, above counter
+   ============================================================ */
+#modal-thumbs-wrap {
+  max-width: 100%;
+  margin: 0.15rem 0 0.35rem;
+}
+
+.modal-thumbs {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.4rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+  scroll-snap-type: x proximity;
+  padding: 0.35rem 0.15rem 0.45rem;
+  /* hide scrollbar but keep scroll */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.25) transparent;
+}
+
+.modal-thumbs::-webkit-scrollbar {
+  height: 3px;
+}
+
+.modal-thumbs::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.modal-thumbs::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.22);
+  border-radius: 3px;
+}
+
+.modal-thumbs .thumb-btn {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  margin: 0;
+  border: 1.5px solid transparent;
+  border-radius: 2px;
+  background: #f5f5f5;
+  cursor: pointer;
+  overflow: hidden;
+  scroll-snap-align: center;
+  transition: border-color 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+  line-height: 0;
+}
+
+.modal-thumbs .thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+.modal-thumbs .thumb-btn:hover {
+  opacity: 0.85;
+}
+
+.modal-thumbs .thumb-btn.is-active {
+  border-color: #000;
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+.modal-thumbs .thumb-btn:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 2px;
+}
+
+/* Slightly larger thumbs on desktop */
+@media (min-width: 641px) {
+  .modal-thumbs .thumb-btn {
+    width: 52px;
+    height: 52px;
+  }
+
+  .modal-thumbs {
+    gap: 0.5rem;
+    justify-content: center; /* center when few items */
+  }
+
+  /* When many items, still scroll; center only if content fits */
+  .modal-thumbs.is-scrollable {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  #modal-thumbs-wrap {
+    margin: 0.1rem 0 0.25rem;
+  }
+
+  .modal-thumbs .thumb-btn {
+    width: 40px;
+    height: 40px;
+  }
+}
