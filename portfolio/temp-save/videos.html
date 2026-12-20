@@ -1,0 +1,965 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Videos - Lado Oniani</title>
+    <meta
+      name="description"
+      content="Audiovisual works, video, and animation by Lado Oniani, 2002–2024."
+    />
+    <meta property="og:title" content="Lado Oniani - Videos" />
+    <meta
+      property="og:description"
+      content="Chronological selection of audiovisual works, video and animation."
+    />
+    <meta property="og:image" content="assets/og-image.jpg" />
+    <meta
+      property="og:url"
+      content="https://ladooniani.github.io/rcvp/videos.html"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
+      rel="stylesheet"
+    />
+    <link rel="shortcut icon" href="assets/favicon.ico" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .video-card {
+        transition: opacity 0.25s ease;
+      }
+      .video-card:hover {
+        opacity: 0.85;
+      }
+      .video-thumb {
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        background: #f5f5f5;
+      }
+      .year-heading {
+        border-bottom: 1px solid #e5e5e5;
+        padding-bottom: 0.35rem;
+        margin-top: 2.5rem;
+        margin-bottom: 1.25rem;
+      }
+      .year-heading:first-of-type {
+        margin-top: 0;
+      }
+    </style>
+  </head>
+  <body class="bg-white text-black">
+    <nav
+      class="fixed top-0 w-full bg-white border-b border-gray-200 px-4 py-4 sm:p-6 z-10"
+    >
+      <div class="container mx-auto flex justify-between items-center">
+        <a
+          href="index.html"
+          class="text-lg sm:text-xl font-serif whitespace-nowrap"
+          >Lado Oniani</a
+        >
+        <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <ul class="nav-links flex space-x-3 sm:space-x-8">
+          <li><a href="index.html" class="hover:underline">Home</a></li>
+          <li><a href="archive.html" class="hover:underline">Archive</a></li>
+          <li><a href="videos.html" class="hover:underline">Videos</a></li>
+          <li><a href="blog/index.html" class="hover:underline">Blog</a></li>
+          <li><a href="info.html" class="hover:underline">About</a></li>
+          <li><a href="contact.html" class="hover:underline">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+    <script>
+      (function () {
+        const btn = document.querySelector(".nav-toggle");
+        const links = document.querySelector(".nav-links");
+        if (!btn || !links) return;
+        btn.addEventListener("click", function () {
+          const open = links.classList.toggle("is-open");
+          btn.classList.toggle("is-open", open);
+          btn.setAttribute("aria-expanded", open);
+          btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        links.querySelectorAll("a").forEach(function (a) {
+          a.addEventListener("click", function () {
+            links.classList.remove("is-open");
+            btn.classList.remove("is-open");
+            btn.setAttribute("aria-expanded", "false");
+            btn.setAttribute("aria-label", "Open menu");
+          });
+        });
+      })();
+    </script>
+
+    <section class="py-32">
+      <div class="container mx-auto px-4 max-w-4xl">
+        <h2 class="text-2xl font-serif mb-4 text-center">Audiovisual Works</h2>
+        <p class="text-sm text-center text-gray-600 mb-12 font-serif">
+          Video, animation and related works, 2002–2024.<br />
+          Sorted by video / animation year (newest first).
+        </p>
+
+        <!-- 2024 -->
+        <h3 class="text-lg font-serif year-heading">2024</h3>
+        <div class="space-y-8 mb-10">
+          <article class="video-card">
+            <a
+              href="https://youtu.be/ksKaELa0TVo"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block"
+            >
+              <img
+                src="https://img.youtube.com/vi/ksKaELa0TVo/hqdefault.jpg"
+                alt="Dump"
+                class="video-thumb w-full border border-gray-200"
+                loading="lazy"
+              />
+              <h4 class="text-base font-serif mt-3">Dump</h4>
+              <p class="text-sm text-gray-600">Audio 2007 · Video 2024</p>
+            </a>
+          </article>
+        </div>
+
+        <!-- 2021 -->
+        <h3 class="text-lg font-serif year-heading">2021</h3>
+        <div class="space-y-8 mb-10">
+          <article class="video-card">
+            <a
+              href="https://youtu.be/4tvozl3vSlI"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block"
+            >
+              <img
+                src="https://img.youtube.com/vi/4tvozl3vSlI/hqdefault.jpg"
+                alt="Semiconductor"
+                class="video-thumb w-full border border-gray-200"
+                loading="lazy"
+              />
+              <h4 class="text-base font-serif mt-3">Semiconductor</h4>
+              <p class="text-sm text-gray-600">Audio 2004 · Video 2021</p>
+            </a>
+          </article>
+        </div>
+
+        <!-- 2018 -->
+        <h3 class="text-lg font-serif year-heading">2018</h3>
+        <div class="space-y-8 mb-10">
+          <article class="video-card">
+            <a
+              href="https://youtu.be/RpUMUCXpk1Y"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block"
+            >
+              <img
+                src="https://img.youtube.com/vi/RpUMUCXpk1Y/hqdefault.jpg"
+                alt="Bias"
+                class="video-thumb w-full border border-gray-200"
+                loading="lazy"
+              />
+              <h4 class="text-base font-serif mt-3">Bias</h4>
+              <p class="text-sm text-gray-600">Audio 2015 · Video 2018</p>
+            </a>
+          </article>
+        </div>
+
+        <!-- 2017 -->
+        <h3 class="text-lg font-serif year-heading">2017</h3>
+        <div class="space-y-8 mb-10">
+          <article class="video-card">
+            <a
+              href="https://youtu.be/eS5Xaequ5wA"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block"
+            >
+              <img
+                src="https://img.youtube.com/vi/eS5Xaequ5wA/hqdefault.jpg"
+                alt="Rete"
+                class="video-thumb w-full border border-gray-200"
+                loading="lazy"
+              />
+              <h4 class="text-base font-serif mt-3">Rete</h4>
+              <p class="text-sm text-gray-600">
+                Audio / Text 2015 · Video 2017
+              </p>
+            </a>
+          </article>
+          <article class="video-card">
+            <a
+              href="https://youtu.be/8AmGkx4vXAc"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block"
+            >
+              <img
+                src="https://img.youtube.com/vi/8AmGkx4vXAc/hqdefault.jpg"
+                alt="Rete (version)"
+                class="video-thumb w-full border border-gray-200"
+                loading="lazy"
+              />
+              <h4 class="text-base font-serif mt-3">Rete (version)</h4>
+              <p class="text-sm text-gray-600">
+                Audio / Text 2015 · Video 2017
+              </p>
+            </a>
+          </article>
+          <article class="video-card">
+            <a
+              href="https://youtu.be/ZBlXluQqWlc"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block"
+            >
+              <img
+                src="https://img.youtube.com/vi/ZBlXluQqWlc/hqdefault.jpg"
+                alt="Bug seller"
+                class="video-thumb w-full border border-gray-200"
+                loading="lazy"
+              />
+              <h4 class="text-base font-serif mt-3">Bug seller</h4>
+              <p class="text-sm text-gray-600">Audio 2012 · Video 2017</p>
+            </a>
+          </article>
+          <article class="video-card">
+            <a
+              href="https://youtu.be/JAWNbw5MfII"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block"
+            >
+              <img
+                src="https://img.youtube.com/vi/JAWNbw5MfII/hqdefault.jpg"
+                alt="Closer"
+                class="video-thumb w-full border border-gray-200"
+                loading="lazy"
+              />
+              <h4 class="text-base font-serif mt-3">Closer</h4>
+              <p class="text-sm text-gray-600">AV 2017</p>
+            </a>
+          </article>
+          <article class="video-card">
+            <a
+              href="https://youtu.be/TWu6LfI1Ahc"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block"
+            >
+              <img
+                src="https://img.youtube.com/vi/TWu6LfI1Ahc/hqdefault.jpg"
+                alt="Clansera"
+                class="video-thumb w-full border border-gray-200"
+                loading="lazy"
+              />
+              <h4 class="text-base font-serif mt-3">Clansera</h4>
+              <p class="text-sm text-gray-600">AV 2017</p>
+            </a>
+          </article>
+        </div>
+
+        <!-- 2016 -->
+        <h3 class="text-lg font-serif year-heading">2016</h3>
+        <div class="space-y-8 mb-10">
+          <article class="video-card">
+            <a
+              href="https://youtu.be/qjKQQ6AFn1M"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block"
+            >
+              <img
+                src="https://img.youtube.com/vi/qjKQQ6AFn1M/hqdefault.jpg"
+                alt="Filia"
+                class="video-thumb w-full border border-gray-200"
+                loading="lazy"
+              />
+              <h4 class="text-base font-serif mt-3">Filia</h4>
+              <p class="text-sm text-gray-600">Audio 2015 · Video 2016</p>
+            </a>
+          </article>
+        </div>
+
+        <!-- 2015 -->
+        <h3 class="text-lg font-serif year-heading">2015</h3>
+        <div class="space-y-8 mb-10">
+          <article class="video-card">
+            <a
+              href="https://youtu.be/Ku7jkRA1zdk"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block"
+            >
+              <img
+                src="https://img.youtube.com/vi/Ku7jkRA1zdk/hqdefault.jpg"
+                alt="C☯llective membrane"
+                class="video-thumb w-full border border-gray-200"
+                loading="lazy"
+              />
+              <h4 class="text-base font-serif mt-3">C☯llective membrane</h4>
+              <p class="text-sm text-gray-600">Audio 2009 · Video 2015</p>
+            </a>
+          </article>
+        </div>
+
+        <!-- 2014 -->
+        <h3 class="text-lg font-serif year-heading">2014</h3>
+        <div class="space-y-8 mb-10">
+          <article class="video-card">
+            <a
+              href="https://youtu.be/4H8stQyvcE8"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block"
+            >
+              <img
+                src="https://img.youtube.com/vi/4H8stQyvcE8/hqdefault.jpg"
+                alt="Refuge 1/2"
+                class="video-thumb w-full border border-gray-200"
+                loading="lazy"
+              />
+              <h4 class="text-base font-serif mt-3">Refuge 1/2</h4>
+              <p class="text-sm text-gray-600">Audio 2007 · Video 2014</p>
+            </a>
+          </article>
+          <article class="video-card">
+            <a
+              href="https://youtu.be/NysSpagF8Xc"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block"
+            >
+              <img
+                src="https://img.youtube.com/vi/NysSpagF8Xc/hqdefault.jpg"
+                alt="Refuge 2/2"
+                class="video-thumb w-full border border-gray-200"
+                loading="lazy"
+              />
+              <h4 class="text-base font-serif mt-3">Refuge 2/2</h4>
+              <p class="text-sm text-gray-600">Audio 2007 · Video 2014</p>
+            </a>
+          </article>
+          <article class="video-card">
+            <a
+              href="https://youtu.be/-FOibI7rpyA"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block"
+            >
+              <img
+                src="https://img.youtube.com/vi/-FOibI7rpyA/hqdefault.jpg"
+                alt="Inclusi pre proximanox"
+                class="video-thumb w-full border border-gray-200"
+                loading="lazy"
+              />
+              <h4 class="text-base font-serif mt-3">Inclusi pre proximanox</h4>
+              <p class="text-sm text-gray-600">Audio 2007 · Video 2014</p>
+            </a>
+          </article>
+          <article class="video-card">
+            <a
+              href="https://youtu.be/wevsTgX3aQo"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block"
+            >
+              <img
+                src="https://img.youtube.com/vi/wevsTgX3aQo/hqdefault.jpg"
+                alt="Proximanox"
+                class="video-thumb w-full border border-gray-200"
+                loading="lazy"
+              />
+              <h4 class="text-base font-serif mt-3">Proximanox</h4>
+              <p class="text-sm text-gray-600">Audio 2007 · Video 2014</p>
+            </a>
+          </article>
+          <article class="video-card">
+            <a
+              href="https://youtu.be/SewpWF9vW20"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block"
+            >
+              <img
+                src="https://img.youtube.com/vi/SewpWF9vW20/hqdefault.jpg"
+                alt="Vas"
+                class="video-thumb w-full border border-gray-200"
+                loading="lazy"
+              />
+              <h4 class="text-base font-serif mt-3">Vas</h4>
+              <p class="text-sm text-gray-600">AV 2014</p>
+            </a>
+          </article>
+          <article class="video-card">
+            <a
+              href="https://youtu.be/g9h6OaVBD7c"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block"
+            >
+              <img
+                src="https://img.youtube.com/vi/g9h6OaVBD7c/hqdefault.jpg"
+                alt="Audiotext"
+                class="video-thumb w-full border border-gray-200"
+                loading="lazy"
+              />
+              <h4 class="text-base font-serif mt-3">Audiotext</h4>
+              <p class="text-sm text-gray-600">AV 2014</p>
+            </a>
+          </article>
+        </div>
+
+        <!-- 2013 -->
+        <h3 class="text-lg font-serif year-heading">2013</h3>
+        <div class="space-y-8 mb-10">
+          <article class="video-card">
+            <a
+              href="https://youtu.be/a5Z8kkKSfy0"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block"
+            >
+              <img
+                src="https://img.youtube.com/vi/a5Z8kkKSfy0/hqdefault.jpg"
+                alt="Nox"
+                class="video-thumb w-full border border-gray-200"
+                loading="lazy"
+              />
+              <h4 class="text-base font-serif mt-3">Nox</h4>
+              <p class="text-sm text-gray-600">AV 2013</p>
+            </a>
+          </article>
+          <article class="video-card">
+            <a
+              href="https://youtu.be/rM_L93mfERs"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block"
+            >
+              <img
+                src="https://img.youtube.com/vi/rM_L93mfERs/hqdefault.jpg"
+                alt="Biouniver"
+                class="video-thumb w-full border border-gray-200"
+                loading="lazy"
+              />
+              <h4 class="text-base font-serif mt-3">Biouniver</h4>
+              <p class="text-sm text-gray-600">AVL 2013</p>
+            </a>
+          </article>
+          <article class="video-card">
+            <a
+              href="https://youtu.be/EFPY9xPA8q8"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block"
+            >
+              <img
+                src="https://img.youtube.com/vi/EFPY9xPA8q8/hqdefault.jpg"
+                alt="IMU"
+                class="video-thumb w-full border border-gray-200"
+                loading="lazy"
+              />
+              <h4 class="text-base font-serif mt-3">IMU</h4>
+              <p class="text-sm text-gray-600">Audio 2009 · Video 2013</p>
+            </a>
+          </article>
+          <article class="video-card">
+            <a
+              href="https://youtu.be/1Id0v3gVfy0"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block"
+            >
+              <img
+                src="https://img.youtube.com/vi/1Id0v3gVfy0/hqdefault.jpg"
+                alt="Basf"
+                class="video-thumb w-full border border-gray-200"
+                loading="lazy"
+              />
+              <h4 class="text-base font-serif mt-3">Basf</h4>
+              <p class="text-sm text-gray-600">Audio 2007 · Video 2013</p>
+            </a>
+          </article>
+          <article class="video-card">
+            <a
+              href="https://youtu.be/XsgfnjR7uYw"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block"
+            >
+              <img
+                src="https://img.youtube.com/vi/XsgfnjR7uYw/hqdefault.jpg"
+                alt="Blade"
+                class="video-thumb w-full border border-gray-200"
+                loading="lazy"
+              />
+              <h4 class="text-base font-serif mt-3">Blade</h4>
+              <p class="text-sm text-gray-600">Audio 2007 · Video 2013</p>
+            </a>
+          </article>
+          <article class="video-card">
+            <a
+              href="https://youtu.be/HAvWZ40N16w"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block"
+            >
+              <img
+                src="https://img.youtube.com/vi/HAvWZ40N16w/hqdefault.jpg"
+                alt="Dove"
+                class="video-thumb w-full border border-gray-200"
+                loading="lazy"
+              />
+              <h4 class="text-base font-serif mt-3">Dove</h4>
+              <p class="text-sm text-gray-600">AV 2013</p>
+            </a>
+          </article>
+          <article class="video-card">
+            <a
+              href="https://youtu.be/UeXQLf1hJgY"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block"
+            >
+              <img
+                src="https://img.youtube.com/vi/UeXQLf1hJgY/hqdefault.jpg"
+                alt="ConCtrack"
+                class="video-thumb w-full border border-gray-200"
+                loading="lazy"
+              />
+              <h4 class="text-base font-serif mt-3">ConCtrack</h4>
+              <p class="text-sm text-gray-600">Audio 2007 · Video 2013</p>
+            </a>
+          </article>
+          <article class="video-card">
+            <a
+              href="https://youtu.be/HxXkAFshJFk"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block"
+            >
+              <img
+                src="https://img.youtube.com/vi/HxXkAFshJFk/hqdefault.jpg"
+                alt="Telam"
+                class="video-thumb w-full border border-gray-200"
+                loading="lazy"
+              />
+              <h4 class="text-base font-serif mt-3">Telam</h4>
+              <p class="text-sm text-gray-600">Audio 2008 · Video 2013</p>
+            </a>
+          </article>
+          <article class="video-card">
+            <a
+              href="https://youtu.be/e-8FWoaOhoQ"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block"
+            >
+              <img
+                src="https://img.youtube.com/vi/e-8FWoaOhoQ/hqdefault.jpg"
+                alt="Spinachristi"
+                class="video-thumb w-full border border-gray-200"
+                loading="lazy"
+              />
+              <h4 class="text-base font-serif mt-3">Spinachristi</h4>
+              <p class="text-sm text-gray-600">Audio 2007 · Video 2013</p>
+            </a>
+          </article>
+        </div>
+
+        <!-- 2011 -->
+        <h3 class="text-lg font-serif year-heading">2011</h3>
+        <div class="space-y-8 mb-10">
+          <article class="video-card">
+            <a
+              href="https://youtu.be/2dJP68WV1uI"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block"
+            >
+              <img
+                src="https://img.youtube.com/vi/2dJP68WV1uI/hqdefault.jpg"
+                alt="Crane 2"
+                class="video-thumb w-full border border-gray-200"
+                loading="lazy"
+              />
+              <h4 class="text-base font-serif mt-3">Crane 2</h4>
+              <p class="text-sm text-gray-600">AV 2011</p>
+            </a>
+          </article>
+          <article class="video-card">
+            <a
+              href="https://youtu.be/ZebLDwUF2Xg"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block"
+            >
+              <img
+                src="https://img.youtube.com/vi/ZebLDwUF2Xg/hqdefault.jpg"
+                alt="Imber"
+                class="video-thumb w-full border border-gray-200"
+                loading="lazy"
+              />
+              <h4 class="text-base font-serif mt-3">Imber</h4>
+              <p class="text-sm text-gray-600">Audio 2006 · Video 2011</p>
+            </a>
+          </article>
+        </div>
+
+        <!-- 2009 -->
+        <h3 class="text-lg font-serif year-heading">2009</h3>
+        <div class="space-y-8 mb-10">
+          <article class="video-card">
+            <a
+              href="https://youtu.be/cHHx8cL787Y"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block"
+            >
+              <img
+                src="https://img.youtube.com/vi/cHHx8cL787Y/hqdefault.jpg"
+                alt="Bog"
+                class="video-thumb w-full border border-gray-200"
+                loading="lazy"
+              />
+              <h4 class="text-base font-serif mt-3">Bog</h4>
+              <p class="text-sm text-gray-600">Audio 2004 · Video 2009</p>
+            </a>
+          </article>
+          <article class="video-card">
+            <a
+              href="https://youtu.be/Bu3vUduZqvo"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block"
+            >
+              <img
+                src="https://img.youtube.com/vi/Bu3vUduZqvo/hqdefault.jpg"
+                alt="Bog H"
+                class="video-thumb w-full border border-gray-200"
+                loading="lazy"
+              />
+              <h4 class="text-base font-serif mt-3">Bog H</h4>
+              <p class="text-sm text-gray-600">Audio 2004 · Video 2009</p>
+            </a>
+          </article>
+          <article class="video-card">
+            <a
+              href="https://youtu.be/M58yqxO1vNA"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block"
+            >
+              <img
+                src="https://img.youtube.com/vi/M58yqxO1vNA/hqdefault.jpg"
+                alt="Snowflake"
+                class="video-thumb w-full border border-gray-200"
+                loading="lazy"
+              />
+              <h4 class="text-base font-serif mt-3">Snowflake</h4>
+              <p class="text-sm text-gray-600">Audio 2000 · Video 2009</p>
+            </a>
+          </article>
+          <article class="video-card">
+            <a
+              href="https://youtu.be/wFL4qfaWzMk"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block"
+            >
+              <img
+                src="https://img.youtube.com/vi/wFL4qfaWzMk/hqdefault.jpg"
+                alt="Snowflake (version)"
+                class="video-thumb w-full border border-gray-200"
+                loading="lazy"
+              />
+              <h4 class="text-base font-serif mt-3">Snowflake (version)</h4>
+              <p class="text-sm text-gray-600">Audio 2000 · Video 2009</p>
+            </a>
+          </article>
+          <article class="video-card">
+            <a
+              href="https://youtu.be/Fz6P2t-juvs"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block"
+            >
+              <img
+                src="https://img.youtube.com/vi/Fz6P2t-juvs/hqdefault.jpg"
+                alt="Notification"
+                class="video-thumb w-full border border-gray-200"
+                loading="lazy"
+              />
+              <h4 class="text-base font-serif mt-3">Notification</h4>
+              <p class="text-sm text-gray-600">Audio 2004 · Video 2009</p>
+            </a>
+          </article>
+          <article class="video-card">
+            <a
+              href="https://youtu.be/R6jqC2guy9A"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block"
+            >
+              <img
+                src="https://img.youtube.com/vi/R6jqC2guy9A/hqdefault.jpg"
+                alt="Number"
+                class="video-thumb w-full border border-gray-200"
+                loading="lazy"
+              />
+              <h4 class="text-base font-serif mt-3">Number</h4>
+              <p class="text-sm text-gray-600">Video 2009</p>
+            </a>
+          </article>
+          <article class="video-card">
+            <a
+              href="https://youtu.be/QRcHhxuuLag"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block"
+            >
+              <img
+                src="https://img.youtube.com/vi/QRcHhxuuLag/hqdefault.jpg"
+                alt="Random"
+                class="video-thumb w-full border border-gray-200"
+                loading="lazy"
+              />
+              <h4 class="text-base font-serif mt-3">Random</h4>
+              <p class="text-sm text-gray-600">Video 2009</p>
+            </a>
+          </article>
+          <article class="video-card">
+            <a
+              href="https://youtu.be/_ypootiHaB0"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block"
+            >
+              <img
+                src="https://img.youtube.com/vi/_ypootiHaB0/hqdefault.jpg"
+                alt="Night Alarm"
+                class="video-thumb w-full border border-gray-200"
+                loading="lazy"
+              />
+              <h4 class="text-base font-serif mt-3">Night Alarm</h4>
+              <p class="text-sm text-gray-600">Audio 2000 · Video 2009</p>
+            </a>
+          </article>
+          <article class="video-card">
+            <a
+              href="https://youtu.be/pQT-onXkRUw"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block"
+            >
+              <img
+                src="https://img.youtube.com/vi/pQT-onXkRUw/hqdefault.jpg"
+                alt="Night alarm"
+                class="video-thumb w-full border border-gray-200"
+                loading="lazy"
+              />
+              <h4 class="text-base font-serif mt-3">Night alarm</h4>
+              <p class="text-sm text-gray-600">Audio 2007 · Video 2009</p>
+            </a>
+          </article>
+          <article class="video-card">
+            <a
+              href="https://youtu.be/BQpFgZe_Dg4"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block"
+            >
+              <img
+                src="https://img.youtube.com/vi/BQpFgZe_Dg4/hqdefault.jpg"
+                alt="Crane 1"
+                class="video-thumb w-full border border-gray-200"
+                loading="lazy"
+              />
+              <h4 class="text-base font-serif mt-3">Crane 1</h4>
+              <p class="text-sm text-gray-600">AV 2009</p>
+            </a>
+          </article>
+          <article class="video-card">
+            <a
+              href="https://youtu.be/aGOoxlfRHQw"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block"
+            >
+              <img
+                src="https://img.youtube.com/vi/aGOoxlfRHQw/hqdefault.jpg"
+                alt="Camp"
+                class="video-thumb w-full border border-gray-200"
+                loading="lazy"
+              />
+              <h4 class="text-base font-serif mt-3">Camp</h4>
+              <p class="text-sm text-gray-600">Audio 2007 · Video 2009</p>
+            </a>
+          </article>
+          <article class="video-card">
+            <a
+              href="https://youtu.be/jSBrdToIU4w"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block"
+            >
+              <img
+                src="https://img.youtube.com/vi/jSBrdToIU4w/hqdefault.jpg"
+                alt="Karma"
+                class="video-thumb w-full border border-gray-200"
+                loading="lazy"
+              />
+              <h4 class="text-base font-serif mt-3">Karma</h4>
+              <p class="text-sm text-gray-600">Audio 2007 · Video 2009</p>
+            </a>
+          </article>
+        </div>
+
+        <!-- 2008 -->
+        <h3 class="text-lg font-serif year-heading">2008</h3>
+        <div class="space-y-8 mb-10">
+          <article class="video-card">
+            <a
+              href="https://youtu.be/TWmSpG-X1sc"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block"
+            >
+              <img
+                src="https://img.youtube.com/vi/TWmSpG-X1sc/hqdefault.jpg"
+                alt="Vetusnox"
+                class="video-thumb w-full border border-gray-200"
+                loading="lazy"
+              />
+              <h4 class="text-base font-serif mt-3">Vetusnox</h4>
+              <p class="text-sm text-gray-600">Audio 2007 · Video 2008</p>
+            </a>
+          </article>
+        </div>
+
+        <!-- 2007 -->
+        <h3 class="text-lg font-serif year-heading">2007</h3>
+        <div class="space-y-8 mb-10">
+          <article class="video-card">
+            <a
+              href="https://youtu.be/fd-nGYW51jc"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block"
+            >
+              <img
+                src="https://img.youtube.com/vi/fd-nGYW51jc/hqdefault.jpg"
+                alt="Slavemarket – Ozone live"
+                class="video-thumb w-full border border-gray-200"
+                loading="lazy"
+              />
+              <h4 class="text-base font-serif mt-3">
+                Slavemarket – Ozone live
+              </h4>
+              <p class="text-sm text-gray-600">
+                Lado Oniani · Ozone event, Tbilisi Ethnographic Museum,<br />
+                20 May 2007
+              </p>
+            </a>
+          </article>
+        </div>
+
+        <!-- 2004 -->
+        <h3 class="text-lg font-serif year-heading">2004</h3>
+        <div class="space-y-8 mb-10">
+          <article class="video-card">
+            <a
+              href="https://youtu.be/9BqAgVcm6QE"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block"
+            >
+              <img
+                src="https://img.youtube.com/vi/9BqAgVcm6QE/hqdefault.jpg"
+                alt="Semiconductor"
+                class="video-thumb w-full border border-gray-200"
+                loading="lazy"
+              />
+              <h4 class="text-base font-serif mt-3">Semiconductor</h4>
+              <p class="text-sm text-gray-600">Audio 2004</p>
+            </a>
+          </article>
+        </div>
+
+        <!-- 2002 -->
+        <h3 class="text-lg font-serif year-heading">2002</h3>
+        <div class="space-y-8 mb-10">
+          <article class="video-card">
+            <a
+              href="https://youtu.be/s4PbGBFuLlY"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block"
+            >
+              <img
+                src="https://img.youtube.com/vi/s4PbGBFuLlY/hqdefault.jpg"
+                alt="Boy and death"
+                class="video-thumb w-full border border-gray-200"
+                loading="lazy"
+              />
+              <h4 class="text-base font-serif mt-3">Boy and death</h4>
+              <p class="text-sm text-gray-600">
+                Animation, 2002<br />
+                Lado Oniani, Saba Amiredjibi, Natalia Yanchuk, David Margiani
+              </p>
+            </a>
+          </article>
+        </div>
+
+        <!-- 1991  ← ADD IT HERE -->
+        <h3 class="text-lg font-serif year-heading">1991</h3>
+        <div class="space-y-8 mb-10">
+          <article class="video-card">
+            <a
+              href="https://youtu.be/HVCfUkwaX_Y"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block"
+            >
+              <img
+                src="https://img.youtube.com/vi/HVCfUkwaX_Y/hqdefault.jpg"
+                alt="Exhibition 1991"
+                class="video-thumb w-full border border-gray-200"
+                loading="lazy"
+              />
+              <h4 class="text-base font-serif mt-3">Exhibition, 1991</h4>
+              <p class="text-sm text-gray-600">
+                Exhibition footage · H. Akhvlediani Gallery, Tbilisi<br />
+              </p>
+            </a>
+          </article>
+        </div>
+
+        <div class="mt-16 pt-8 border-t border-gray-200 text-center">
+          <p class="text-sm text-gray-600 font-serif">
+            Additional audio-only works are available on
+            <a
+              href="https://ladooniani.bandcamp.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="underline hover:opacity-75"
+              >Bandcamp</a
+            >
+            and
+            <a
+              href="https://soundcloud.com/ladooniani"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="underline hover:opacity-75"
+              >SoundCloud</a
+            >.
+          </p>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

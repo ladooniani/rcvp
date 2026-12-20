@@ -1,0 +1,23 @@
+{
+  "en": [
+    {
+      "slug": "sample-post",
+      "title": "Sample Literary Text",
+      "date": "2024-11-12"
+    }
+  ],
+  "ka": [
+    {
+      "slug": "sample-post",
+      "title": "ნიმუშის ლიტერატურული ტექსტი",
+      "date": "2024-11-12"
+    }
+  ],
+  "ru": [
+    {
+      "slug": "sample-post",
+      "title": "Образец литературного текста",
+      "date": "2024-11-12"
+    }
+  ]
+}

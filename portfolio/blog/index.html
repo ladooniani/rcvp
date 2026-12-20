@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blog - Lado Oniani</title>
+    <meta
+      name="description"
+      content="Writings, literature, poetry, publications and notes by Lado Oniani."
+    />
+    <meta property="og:title" content="Lado Oniani - Blog" />
+    <meta
+      property="og:description"
+      content="Literature, poetry, publications and notes."
+    />
+    <meta property="og:image" content="../assets/og-image.jpg" />
+    <meta property="og:url" content="https://ladooniani.github.io/rcvp/blog/" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
+      rel="stylesheet"
+    />
+    <link rel="shortcut icon" href="../assets/favicon.ico" />
+    <link rel="stylesheet" href="../styles.css" />
+    <style>
+      /* Markdown rendering */
+      .md-body {
+        font-family: 'Times New Roman', Times, serif;
+        line-height: 1.75;
+        letter-spacing: 0.015em;
+        max-width: 42rem;
+        margin: 0 auto;
+      }
+      .md-body h1 {
+        font-size: 1.75rem;
+        font-weight: normal;
+        margin-bottom: 1.25rem;
+        margin-top: 0;
+      }
+      .md-body h2 {
+        font-size: 1.25rem;
+        font-weight: normal;
+        margin-top: 2rem;
+        margin-bottom: 0.75rem;
+      }
+      .md-body h3 {
+        font-size: 1.1rem;
+        font-weight: normal;
+        margin-top: 1.5rem;
+        margin-bottom: 0.5rem;
+      }
+      .md-body p {
+        margin-bottom: 1.1rem;
+      }
+      .md-body ul,
+      .md-body ol {
+        margin-bottom: 1.1rem;
+        padding-left: 1.5rem;
+      }
+      .md-body li {
+        margin-bottom: 0.35rem;
+      }
+      .md-body a {
+        text-decoration: underline;
+      }
+      .md-body a:hover {
+        opacity: 0.75;
+      }
+      .md-body blockquote {
+        border-left: 2px solid #ddd;
+        padding-left: 1rem;
+        margin: 1.25rem 0;
+        color: #444;
+      }
+      .md-body code {
+        font-family: ui-monospace, monospace;
+        font-size: 0.9em;
+        background: #f5f5f5;
+        padding: 0.1em 0.3em;
+      }
+      .md-body pre {
+        background: #f5f5f5;
+        padding: 1rem;
+        overflow-x: auto;
+        margin: 1.25rem 0;
+      }
+      .md-body hr {
+        border: none;
+        border-top: 1px solid #e5e5e5;
+        margin: 2rem 0;
+      }
+
+      /* Language switcher */
+      .lang-btn {
+        font-size: 0.8rem;
+        letter-spacing: 0.04em;
+        padding: 0.2rem 0.5rem;
+        border: 1px solid transparent;
+      }
+      .lang-btn.active {
+        border-color: #000;
+      }
+      .lang-btn:hover {
+        opacity: 0.7;
+      }
+
+      /* Category cards */
+      .cat-card {
+        transition: opacity 0.2s ease;
+      }
+      .cat-card:hover {
+        opacity: 0.75;
+      }
+
+      /* Post list items */
+      .post-link {
+        transition: opacity 0.2s ease;
+      }
+      .post-link:hover {
+        opacity: 0.7;
+      }
+    </style>
+  </head>
+  <body class="bg-white text-black">
+    <nav
+      class="fixed top-0 w-full bg-white border-b border-gray-200 px-4 py-4 sm:p-6 z-10"
+    >
+      <div class="container mx-auto flex justify-between items-center">
+        <a
+          href="../index.html"
+          class="text-lg sm:text-xl font-serif whitespace-nowrap"
+          >Lado Oniani</a
+        >
+        <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <ul class="nav-links flex space-x-3 sm:space-x-8">
+          <li><a href="../index.html" class="hover:underline">Home</a></li>
+          <li><a href="../archive.html" class="hover:underline">Archive</a></li>
+          <li><a href="../videos.html" class="hover:underline">Videos</a></li>
+          <li><a href="index.html" class="hover:underline">Blog</a></li>
+          <li><a href="../info.html" class="hover:underline">About</a></li>
+          <li><a href="../contact.html" class="hover:underline">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+    <script>
+      (function () {
+        const btn = document.querySelector(".nav-toggle");
+        const links = document.querySelector(".nav-links");
+        if (!btn || !links) return;
+        btn.addEventListener("click", function () {
+          const open = links.classList.toggle("is-open");
+          btn.classList.toggle("is-open", open);
+          btn.setAttribute("aria-expanded", open);
+          btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        links.querySelectorAll("a").forEach(function (a) {
+          a.addEventListener("click", function () {
+            links.classList.remove("is-open");
+            btn.classList.remove("is-open");
+            btn.setAttribute("aria-expanded", "false");
+            btn.setAttribute("aria-label", "Open menu");
+          });
+        });
+      })();
+    </script>
+
+    <section class="py-32">
+      <div class="container mx-auto px-4 max-w-3xl">
+        <!-- Header + Language switcher -->
+        <div class="text-center mb-10">
+          <h2 class="text-2xl font-serif mb-4">Blog</h2>
+          <div class="flex justify-center gap-1 mb-2" id="lang-switcher">
+            <button data-lang="en" class="lang-btn active">EN</button>
+            <button data-lang="ka" class="lang-btn">KA</button>
+            <button data-lang="ru" class="lang-btn">RU</button>
+          </div>
+          <p class="text-sm text-gray-600 font-serif" id="blog-subtitle">
+            Literature, poetry, publications and notes
+          </p>
+        </div>
+
+        <!-- View: Categories -->
+        <div id="view-categories">
+          <div
+            id="categories-grid"
+            class="grid grid-cols-1 sm:grid-cols-2 gap-6"
+          ></div>
+        </div>
+
+        <!-- View: Post list inside a category -->
+        <div id="view-posts" class="hidden">
+          <button
+            id="back-to-categories"
+            class="text-sm font-serif underline mb-8 hover:opacity-70"
+          >
+            ← All topics
+          </button>
+          <h3 class="text-xl font-serif mb-2" id="current-category-title"></h3>
+          <p
+            class="text-sm text-gray-600 mb-8 font-serif"
+            id="current-category-desc"
+          ></p>
+          <div id="posts-list" class="space-y-4"></div>
+          <p id="no-posts" class="text-center text-gray-500 hidden">
+            No texts in this language yet.
+          </p>
+        </div>
+
+        <!-- View: Single post reader -->
+        <div id="view-post" class="hidden">
+          <div class="flex flex-wrap items-center gap-4 mb-8">
+            <button
+              id="back-to-posts"
+              class="text-sm font-serif underline hover:opacity-70"
+            >
+              ← Back
+            </button>
+            <button
+              id="copy-post-link"
+              class="text-sm font-serif underline hover:opacity-70"
+            >
+              Copy link
+            </button>
+            <span id="copy-post-feedback" class="text-sm text-gray-500 hidden"
+              >Copied!</span
+            >
+          </div>
+          <article id="post-content" class="md-body"></article>
+          <p
+            class="text-xs font-serif text-gray-500 mt-12 text-center"
+            id="post-meta"
+          ></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Markdown parser -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="blog.js"></script>
+  </body>
+</html>

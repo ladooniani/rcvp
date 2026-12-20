@@ -1,0 +1,67 @@
+[
+  {
+    "id": "literature",
+    "titles": {
+      "en": "Literature",
+      "ka": "ლიტერატურა",
+      "ru": "Литература"
+    },
+    "descriptions": {
+      "en": "Short stories, prose and literary texts",
+      "ka": "მოთხრობები, პროზა და ლიტერატურული ტექსტები",
+      "ru": "Рассказы, проза и литературные тексты"
+    }
+  },
+  {
+    "id": "poetry",
+    "titles": {
+      "en": "Poetry",
+      "ka": "პოეზია",
+      "ru": "Поэзия"
+    },
+    "descriptions": {
+      "en": "Poems and poetic works",
+      "ka": "ლექსები და პოეტური ნაწარმოებები",
+      "ru": "Стихи и поэтические произведения"
+    }
+  },
+  {
+    "id": "publications",
+    "titles": {
+      "en": "Publications",
+      "ka": "პუბლიკაციები",
+      "ru": "Публикации"
+    },
+    "descriptions": {
+      "en": "Articles, essays and published texts",
+      "ka": "სტატიები, ესეები და გამოქვეყნებული ტექსტები",
+      "ru": "Статьи, эссе и опубликованные тексты"
+    }
+  },
+  {
+    "id": "essays",
+    "titles": {
+      "en": "Essays",
+      "ka": "ესეები",
+      "ru": "Эссе"
+    },
+    "descriptions": {
+      "en": "Personal essays and reflections",
+      "ka": "პირადი ესეები და რეფლექსიები",
+      "ru": "Личные эссе и размышления"
+    }
+  },
+  {
+    "id": "notes",
+    "titles": {
+      "en": "Notes & Social Texts",
+      "ka": "შენიშვნები და სოციალური ტექსტები",
+      "ru": "Заметки и социальные тексты"
+    },
+    "descriptions": {
+      "en": "Short notes, statements and social texts",
+      "ka": "მოკლე შენიშვნები, განცხადებები და სოციალური ტექსტები",
+      "ru": "Короткие заметки, заявления и социальные тексты"
+    }
+  }
+]

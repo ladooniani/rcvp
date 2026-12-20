@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact - Lado Oniani</title>
+    <meta
+      name="description"
+      content="Get in touch with Lado Oniani for collaborations or inquiries."
+    />
+    <meta property="og:title" content="Lado Oniani - Contact" />
+    <meta
+      property="og:description"
+      content="Contact Lado Oniani for art, music, or invention inquiries."
+    />
+    <meta property="og:image" content="assets/og-image.jpg" />
+    <meta property="og:url" content="https://ladooniani.github.io/rcvp/" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
+      rel="stylesheet"
+    />
+    <link rel="shortcut icon" href="assets/favicon.ico" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="bg-white text-black">
+    <nav
+      class="fixed top-0 w-full bg-white border-b border-gray-200 px-4 py-4 sm:p-6 z-10"
+    >
+      <div class="container mx-auto flex justify-between items-center">
+        <a
+          href="index.html"
+          class="text-lg sm:text-xl font-serif whitespace-nowrap"
+          >Lado Oniani</a
+        >
+        <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <ul class="nav-links flex space-x-3 sm:space-x-8">
+          <li><a href="index.html" class="hover:underline">Home</a></li>
+          <li><a href="archive.html" class="hover:underline">Archive</a></li>
+          <li><a href="videos.html" class="hover:underline">Videos</a></li>
+          <li><a href="blog/index.html" class="hover:underline">Blog</a></li>
+          <li><a href="info.html" class="hover:underline">About</a></li>
+          <li><a href="contact.html" class="hover:underline">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+    <script>
+      (function () {
+        const btn = document.querySelector(".nav-toggle");
+        const links = document.querySelector(".nav-links");
+        if (!btn || !links) return;
+        btn.addEventListener("click", function () {
+          const open = links.classList.toggle("is-open");
+          btn.classList.toggle("is-open", open);
+          btn.setAttribute("aria-expanded", open);
+          btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        links.querySelectorAll("a").forEach(function (a) {
+          a.addEventListener("click", function () {
+            links.classList.remove("is-open");
+            btn.classList.remove("is-open");
+            btn.setAttribute("aria-expanded", "false");
+            btn.setAttribute("aria-label", "Open menu");
+          });
+        });
+      })();
+    </script>
+
+    <section class="py-32">
+      <div class="container mx-auto px-4 text-center">
+        <h2 class="text-2xl font-serif mb-12">Contact</h2>
+        <p class="text-base mb-8 leading-relaxed">
+          For inquiries, collaborations, or commissions, please reach out:
+        </p>
+        <p class="text-base mb-8">
+          <a
+            href="mailto:ladooniani@gmail.com"
+            class="underline hover:opacity-75"
+            >ladooniani@gmail.com</a
+          >
+        </p>
+        <p class="text-base">
+          Follow on
+          <a
+            href="https://www.instagram.com/ladooniani_ark/"
+            class="underline hover:opacity-75"
+            >Instagram</a
+          >
+          |
+          <!-- <a
+            href="https://www.linkedin.com/in/lado-oniani/"
+            class="underline hover:opacity-75"
+            >LinkedIn</a
+          >
+          |-->
+          <a
+            href="https://github.com/ladooniani"
+            class="underline hover:opacity-75"
+            >GitHub</a
+          >
+          |
+          <a
+            href="https://ladooniani.github.io/rcvp/"
+            class="underline hover:opacity-75"
+            >GitHub Page</a
+          >
+        </p>
+      </div>
+    </section>
+  </body>
+</html>
