@@ -1,24 +1,9 @@
 ---
-title: Sample Literary Text
+title: Alleyway
 date: 2024-11-12
 lang: en
 ---
 
-# Sample Literary Text
+# **Alleyway**
 
-This is an example of a literary text published on the blog.
-
-You can write normal Markdown here. It supports:
-
-- **Bold text**
-- *Italic text*
-- Lists
-- Headings
-- Links
-- And more
-
-## Second Section
-
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. The system will automatically render this Markdown into clean, readable HTML while keeping the same visual language as the rest of the site.
-
-You can freely add more posts by simply creating new `.md` files inside the corresponding language folder.
+A celestial beam from a nuclear drone struck the sky city built on bones. A colossal silver-radiant Metatron angel rose like a phoenix from ground zero, enveloped in the ashes of the nuclear cloud, towering over the distant horizon. It spread its marble wings, eclipsing the golden rays of sunrise behind them, like a tightrope walker spinning and dancing in absolute equilibrium, spreading in all directions gigantic waves of tar, surging forward and swallowing everything in their path.

@@ -36,7 +36,11 @@ document.addEventListener("DOMContentLoaded", () => {
   function getPreferredLang() {
     const saved = localStorage.getItem(LANG_KEY);
     if (saved && ["en", "ru", "ka"].includes(saved)) return saved;
-    const nav = (navigator.language || navigator.userLanguage || "en").toLowerCase();
+    const nav = (
+      navigator.language ||
+      navigator.userLanguage ||
+      "en"
+    ).toLowerCase();
     if (nav.startsWith("ru")) return "ru";
     if (nav.startsWith("ka")) return "ka";
     return "en";
@@ -94,7 +98,9 @@ document.addEventListener("DOMContentLoaded", () => {
       const active = lang === currentLang;
       btn.classList.toggle("is-active", active);
       btn.setAttribute("aria-selected", active ? "true" : "false");
-      const has = !!(currentDescriptions[lang] && currentDescriptions[lang].trim());
+      const has = !!(
+        currentDescriptions[lang] && currentDescriptions[lang].trim()
+      );
       btn.style.opacity = has ? "" : "0.35";
       btn.disabled = !has;
     });
@@ -102,7 +108,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function renderDescription() {
     if (!descContent) return;
-    const text = currentDescriptions[currentLang] || currentDescriptions.en || "";
+    const text =
+      currentDescriptions[currentLang] || currentDescriptions.en || "";
     descContent.innerHTML = simpleMarkdownToHtml(text);
     updateLangButtons();
   }
@@ -192,7 +199,10 @@ document.addEventListener("DOMContentLoaded", () => {
         if (hasDescription && toggleDescBtn) {
           toggleDescBtn.classList.remove("hidden");
         } else {
-          console.warn("[archive] description.md loaded but no language sections found:", url);
+          console.warn(
+            "[archive] description.md loaded but no language sections found:",
+            url,
+          );
         }
         if (!(currentDescriptions[currentLang] || "").trim()) {
           if ((currentDescriptions.en || "").trim()) currentLang = "en";
@@ -606,7 +616,7 @@ document.addEventListener("DOMContentLoaded", () => {
     handleSideTap(e);
   });
 
-    prevBtn.addEventListener("click", (e) => {
+  prevBtn.addEventListener("click", (e) => {
     e.stopPropagation();
     showImage(currentIndex - 1);
   });
@@ -1341,14 +1351,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Close description on Escape (when open)
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && descPanel && !descPanel.classList.contains("hidden")) {
+    if (
+      e.key === "Escape" &&
+      descPanel &&
+      !descPanel.classList.contains("hidden")
+    ) {
       closeDescriptionPanel();
       e.stopPropagation();
     }
   });
 
   // Swipe down to close description on mobile
-  let descSwipeStartY = 0;
+  /* let descSwipeStartY = 0;
   if (descPanel) {
     descPanel.addEventListener(
       "touchstart",
@@ -1370,7 +1384,7 @@ document.addEventListener("DOMContentLoaded", () => {
       },
       { passive: true },
     );
-  }
+  }*/
 
   // ---------- Year list ----------
   yearSelect.innerHTML = "";
