@@ -363,3 +363,93 @@ section.py-32 .md\:w-2\/3 a:hover {
     height: 40px;
   }
 }
+/* ============================================================
+   GALLERY DESCRIPTION PANEL
+   ============================================================ */
+#description-panel {
+  touch-action: pan-y;
+}
+
+#close-description {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  width: 2.6rem;
+  height: 2.6rem;
+  font-size: 1.9rem;
+  line-height: 1;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent !important;
+  border: none !important;
+  color: #000;
+  opacity: 0.85;
+  cursor: pointer;
+}
+
+#close-description:hover {
+  opacity: 1;
+}
+
+@media (min-width: 641px) {
+  #close-description {
+    top: 1rem;
+    right: 1rem;
+    width: 2.8rem;
+    height: 2.8rem;
+    font-size: 2.1rem;
+  }
+}
+
+.lang-btn {
+  padding: 0.25rem 0.15rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #666;
+  letter-spacing: 0.04em;
+}
+
+.lang-btn.is-active {
+  color: #000;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.lang-btn:hover {
+  color: #000;
+}
+
+#description-content p {
+  margin-bottom: 1rem;
+}
+
+#description-content p:last-child {
+  margin-bottom: 0;
+}
+
+#description-content strong {
+  font-weight: 600;
+}
+
+#description-content a {
+  text-decoration: underline;
+}
+
+#description-content a:hover {
+  opacity: 0.75;
+}
+
+#description-content em {
+  font-style: italic;
+}
+
+/* Slightly tighter on mobile for long texts */
+@media (max-width: 640px) {
+  #description-content {
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+}

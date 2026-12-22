@@ -23,6 +23,139 @@ document.addEventListener("DOMContentLoaded", () => {
   let currentYearVal = null;
   let currentCat = null;
 
+  // ---------- Description (from description.md) ----------
+  const descPanel = document.getElementById("description-panel");
+  const descContent = document.getElementById("description-content");
+  const closeDescBtn = document.getElementById("close-description");
+  const toggleDescBtn = document.getElementById("toggle-description");
+  const langSwitch = document.getElementById("description-lang-switch");
+  let currentDescriptions = { en: "", ru: "", ka: "" };
+  let hasDescription = false;
+  const LANG_KEY = "lado-archive-desc-lang";
+
+  function getPreferredLang() {
+    const saved = localStorage.getItem(LANG_KEY);
+    if (saved && ["en", "ru", "ka"].includes(saved)) return saved;
+    const nav = (navigator.language || navigator.userLanguage || "en").toLowerCase();
+    if (nav.startsWith("ru")) return "ru";
+    if (nav.startsWith("ka")) return "ka";
+    return "en";
+  }
+
+  let currentLang = getPreferredLang();
+
+  function parseMultilangMarkdown(text) {
+    const result = { en: "", ru: "", ka: "" };
+    if (!text || typeof text !== "string") return result;
+    text = text.replace(/\r\n/g, "\n").trim();
+    const markerRe = /\*\*(EN|RU|KA)\s*[—–\-]\s*[^\*\n]+\*\*/gi;
+    const matches = [...text.matchAll(markerRe)];
+    if (matches.length === 0) {
+      result.en = text;
+      return result;
+    }
+    for (let i = 0; i < matches.length; i++) {
+      const m = matches[i];
+      const lang = m[1].toLowerCase();
+      const start = m.index + m[0].length;
+      const end = i + 1 < matches.length ? matches[i + 1].index : text.length;
+      const content = text.slice(start, end).trim();
+      if (result.hasOwnProperty(lang)) result[lang] = content;
+    }
+    return result;
+  }
+
+  function simpleMarkdownToHtml(md) {
+    if (!md) return "";
+    let html = md
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+    // **bold**
+    html = html.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    // *italic* (simple; run after bold so ** is already gone)
+    html = html.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+    // [text](url)
+    html = html.replace(
+      /\[([^\]]+)\]\(([^)]+)\)/g,
+      '<a href="$2" target="_blank" rel="noopener noreferrer" class="underline hover:opacity-75">$1</a>',
+    );
+    const paras = html
+      .split(/\n\s*\n/)
+      .map((p) => p.trim().replace(/\n/g, "<br>"))
+      .filter(Boolean);
+    return paras.map((p) => `<p>${p}</p>`).join("");
+  }
+
+  function updateLangButtons() {
+    if (!langSwitch) return;
+    langSwitch.querySelectorAll(".lang-btn").forEach((btn) => {
+      const lang = btn.dataset.lang;
+      const active = lang === currentLang;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-selected", active ? "true" : "false");
+      const has = !!(currentDescriptions[lang] && currentDescriptions[lang].trim());
+      btn.style.opacity = has ? "" : "0.35";
+      btn.disabled = !has;
+    });
+  }
+
+  function renderDescription() {
+    if (!descContent) return;
+    const text = currentDescriptions[currentLang] || currentDescriptions.en || "";
+    descContent.innerHTML = simpleMarkdownToHtml(text);
+    updateLangButtons();
+  }
+
+  function openDescriptionPanel() {
+    if (!hasDescription || !descPanel) return;
+    renderDescription();
+    descPanel.classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeDescriptionPanel() {
+    if (!descPanel) return;
+    descPanel.classList.add("hidden");
+    if (modal && modal.classList.contains("hidden")) {
+      document.body.style.overflow = "";
+    }
+  }
+
+  function loadDescription(year, cat) {
+    hasDescription = false;
+    currentDescriptions = { en: "", ru: "", ka: "" };
+    if (toggleDescBtn) toggleDescBtn.classList.add("hidden");
+
+    if (!year || !cat) return Promise.resolve();
+
+    return fetch(`archive/${year}/${cat}/description.md`)
+      .then((r) => {
+        if (!r.ok) throw new Error("no description");
+        return r.text();
+      })
+      .then((text) => {
+        currentDescriptions = parseMultilangMarkdown(text);
+        const any =
+          currentDescriptions.en ||
+          currentDescriptions.ru ||
+          currentDescriptions.ka;
+        hasDescription = !!any;
+        if (hasDescription && toggleDescBtn) {
+          toggleDescBtn.classList.remove("hidden");
+        }
+        if (!(currentDescriptions[currentLang] || "").trim()) {
+          if ((currentDescriptions.en || "").trim()) currentLang = "en";
+          else if ((currentDescriptions.ru || "").trim()) currentLang = "ru";
+          else if ((currentDescriptions.ka || "").trim()) currentLang = "ka";
+        }
+      })
+      .catch(() => {
+        hasDescription = false;
+        if (toggleDescBtn) toggleDescBtn.classList.add("hidden");
+      });
+  }
+
   const currentYear = new Date().getFullYear();
 
   const years = Array.from(
@@ -102,6 +235,10 @@ document.addEventListener("DOMContentLoaded", () => {
     currentImages = [];
     currentIndex = 0;
     shareBar.classList.remove("hidden");
+    hasDescription = false;
+    currentDescriptions = { en: "", ru: "", ka: "" };
+    if (toggleDescBtn) toggleDescBtn.classList.add("hidden");
+    closeDescriptionPanel();
 
     yearSelect.value = String(year);
     updateUrl({ year });
@@ -157,6 +294,9 @@ document.addEventListener("DOMContentLoaded", () => {
     currentImages = [];
     currentIndex = 0;
     updateUrl({ year, cat: subfolder });
+
+    // Load optional multilingual description.md for this category
+    loadDescription(year, subfolder);
 
     fetch(`archive/${year}/${subfolder}/images.json`)
       .then((response) => response.json())
@@ -301,9 +441,10 @@ document.addEventListener("DOMContentLoaded", () => {
     largeImage.src = "";
     imageCounter.textContent = "";
     clearModalThumbs();
+    closeDescriptionPanel();
     document.body.style.overflow = "";
     updateUrl({ year: currentYearVal, cat: currentCat });
-  } 
+  }
   /*
   function showImage(index) {
     if (currentImages.length === 0) return;
@@ -1066,6 +1207,68 @@ document.addEventListener("DOMContentLoaded", () => {
     _origShowImage2(index);
     applyFrameView(isFrameView());
   };
+
+  // ---------- Description panel events ----------
+  if (toggleDescBtn) {
+    toggleDescBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      openDescriptionPanel();
+    });
+  }
+
+  if (closeDescBtn) {
+    closeDescBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      closeDescriptionPanel();
+    });
+  }
+
+  if (langSwitch) {
+    langSwitch.addEventListener("click", (e) => {
+      const btn = e.target.closest(".lang-btn");
+      if (!btn || btn.disabled) return;
+      e.stopPropagation();
+      const lang = btn.dataset.lang;
+      if (!lang || lang === currentLang) return;
+      currentLang = lang;
+      localStorage.setItem(LANG_KEY, lang);
+      renderDescription();
+    });
+  }
+
+  // Close description on Escape (when open)
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && descPanel && !descPanel.classList.contains("hidden")) {
+      closeDescriptionPanel();
+      e.stopPropagation();
+    }
+  });
+
+  // Swipe down to close description on mobile
+  let descSwipeStartY = 0;
+  if (descPanel) {
+    descPanel.addEventListener(
+      "touchstart",
+      (e) => {
+        if (e.touches.length === 1) {
+          descSwipeStartY = e.touches[0].clientY;
+        }
+      },
+      { passive: true },
+    );
+    descPanel.addEventListener(
+      "touchend",
+      (e) => {
+        if (e.changedTouches.length !== 1) return;
+        const deltaY = e.changedTouches[0].clientY - descSwipeStartY;
+        if (deltaY > 100) {
+          closeDescriptionPanel();
+        }
+      },
+      { passive: true },
+    );
+  }
+
   // ---------- Year list ----------
   yearSelect.innerHTML = "";
 

@@ -185,12 +185,21 @@
             Copy image link
           </button>
 
-          <!-- NEW: Frame / Wide toggle -->
+          <!-- Frame / Wide toggle -->
           <button
             id="toggle-frame-view"
             class="text-sm font-serif underline hover:opacity-70"
           >
             Frame view
+          </button>
+
+          <!-- Gallery description / info -->
+          <button
+            id="toggle-description"
+            class="text-sm font-serif underline hover:opacity-70 hidden"
+            aria-label="Gallery description"
+          >
+            Info
           </button>
 
           <span id="copy-image-feedback" class="text-sm text-gray-500 hidden"
@@ -296,7 +305,71 @@
       </div>-->
     </div>
 
-    <script src="scripts.js?v=20261203a"></script>
+    <!-- Gallery description panel (from description.md) -->
+    <div
+      id="description-panel"
+      class="fixed inset-0 bg-white flex flex-col z-[60] hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="description-title"
+    >
+      <button
+        id="close-description"
+        class="absolute top-3 right-3 sm:top-5 sm:right-5 text-black z-50 leading-none hover:opacity-70"
+        aria-label="Close description"
+      >
+        ×
+      </button>
+
+      <div class="pt-14 sm:pt-16 pb-4 px-4 shrink-0">
+        <div
+          id="description-lang-switch"
+          class="flex justify-center gap-6 sm:gap-8"
+          role="tablist"
+          aria-label="Language"
+        >
+          <button
+            type="button"
+            data-lang="en"
+            class="lang-btn text-sm font-serif underline-offset-4 hover:opacity-70"
+            role="tab"
+            aria-selected="true"
+          >
+            EN
+          </button>
+          <button
+            type="button"
+            data-lang="ru"
+            class="lang-btn text-sm font-serif underline-offset-4 hover:opacity-70"
+            role="tab"
+            aria-selected="false"
+          >
+            RU
+          </button>
+          <button
+            type="button"
+            data-lang="ka"
+            class="lang-btn text-sm font-serif underline-offset-4 hover:opacity-70"
+            role="tab"
+            aria-selected="false"
+          >
+            KA
+          </button>
+        </div>
+      </div>
+
+      <div
+        id="description-scroll"
+        class="flex-1 overflow-y-auto min-h-0 px-4 sm:px-8 pb-10"
+      >
+        <div
+          id="description-content"
+          class="max-w-2xl mx-auto text-base font-serif leading-relaxed"
+        ></div>
+      </div>
+    </div>
+
+    <script src="scripts.js?v=20261222a"></script>
   </body>
 </html>
 <script>
