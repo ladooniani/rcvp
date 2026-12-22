@@ -368,6 +368,7 @@ section.py-32 .md\:w-2\/3 a:hover {
    ============================================================ */
 #description-panel {
   touch-action: pan-y;
+  z-index: 9999 !important; /* above image-modal (z-50); Tailwind v2 has no z-[60] */
 }
 
 #close-description {

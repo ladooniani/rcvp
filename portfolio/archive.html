@@ -308,7 +308,7 @@
     <!-- Gallery description panel (from description.md) -->
     <div
       id="description-panel"
-      class="fixed inset-0 bg-white flex flex-col z-[60] hidden"
+      class="fixed inset-0 bg-white flex flex-col hidden"
       role="dialog"
       aria-modal="true"
       aria-labelledby="description-title"
@@ -339,21 +339,21 @@
           </button>
           <button
             type="button"
-            data-lang="ru"
-            class="lang-btn text-sm font-serif underline-offset-4 hover:opacity-70"
-            role="tab"
-            aria-selected="false"
-          >
-            RU
-          </button>
-          <button
-            type="button"
             data-lang="ka"
             class="lang-btn text-sm font-serif underline-offset-4 hover:opacity-70"
             role="tab"
             aria-selected="false"
           >
             KA
+          </button>
+          <button
+            type="button"
+            data-lang="ru"
+            class="lang-btn text-sm font-serif underline-offset-4 hover:opacity-70"
+            role="tab"
+            aria-selected="false"
+          >
+            RU
           </button>
         </div>
       </div>
@@ -366,10 +366,24 @@
           id="description-content"
           class="max-w-2xl mx-auto text-base font-serif leading-relaxed"
         ></div>
+        <div class="mt-8 mb-4 flex items-center justify-center gap-3">
+          <button
+            id="copy-description-link"
+            type="button"
+            class="text-sm font-serif underline hover:opacity-70"
+          >
+            Copy description link
+          </button>
+          <span
+            id="copy-description-feedback"
+            class="text-sm text-gray-500 hidden"
+            >Copied!</span
+          >
+        </div>
       </div>
     </div>
 
-    <script src="scripts.js?v=20261222a"></script>
+    <script src="scripts.js?v=20261222e"></script>
   </body>
 </html>
 <script>

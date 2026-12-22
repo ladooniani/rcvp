@@ -108,18 +108,65 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function openDescriptionPanel() {
-    if (!hasDescription || !descPanel) return;
+    if (!descPanel) {
+      console.warn("[archive] description panel element not found");
+      return;
+    }
+    // Prefer current language content; fall back to any available
+    const anyText =
+      (currentDescriptions[currentLang] || "").trim() ||
+      (currentDescriptions.en || "").trim() ||
+      (currentDescriptions.ru || "").trim() ||
+      (currentDescriptions.ka || "").trim();
+    if (!anyText) {
+      console.warn("[archive] no description text available for this category");
+      return;
+    }
     renderDescription();
+
+    // Tailwind v2 does NOT support z-[60]. Force stacking above image-modal (z-50).
+    descPanel.style.cssText = [
+      "position: fixed",
+      "inset: 0",
+      "z-index: 9999",
+      "display: flex",
+      "flex-direction: column",
+      "background: #fff",
+    ].join(";");
     descPanel.classList.remove("hidden");
     document.body.style.overflow = "hidden";
+
+    // Shareable link for this language + open info panel
+    const filename = currentImages[currentIndex]
+      ? currentImages[currentIndex].split("/").pop()
+      : undefined;
+    updateUrl({
+      year: currentYearVal,
+      cat: currentCat,
+      img: filename,
+      lang: currentLang,
+      info: true,
+    });
   }
 
   function closeDescriptionPanel() {
     if (!descPanel) return;
     descPanel.classList.add("hidden");
+    // Clear forced inline styles so .hidden works next time
+    descPanel.style.cssText = "";
     if (modal && modal.classList.contains("hidden")) {
       document.body.style.overflow = "";
     }
+    // Keep lang in URL so the preferred language is shareable; drop info=1
+    const filename = currentImages[currentIndex]
+      ? currentImages[currentIndex].split("/").pop()
+      : undefined;
+    updateUrl({
+      year: currentYearVal,
+      cat: currentCat,
+      img: filename,
+      lang: currentLang || undefined,
+    });
   }
 
   function loadDescription(year, cat) {
@@ -129,30 +176,43 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!year || !cat) return Promise.resolve();
 
-    return fetch(`archive/${year}/${cat}/description.md`)
+    const url = `archive/${year}/${cat}/description.md`;
+    return fetch(url)
       .then((r) => {
-        if (!r.ok) throw new Error("no description");
+        if (!r.ok) throw new Error(`HTTP ${r.status} for ${url}`);
         return r.text();
       })
       .then((text) => {
         currentDescriptions = parseMultilangMarkdown(text);
         const any =
-          currentDescriptions.en ||
-          currentDescriptions.ru ||
-          currentDescriptions.ka;
+          (currentDescriptions.en || "").trim() ||
+          (currentDescriptions.ru || "").trim() ||
+          (currentDescriptions.ka || "").trim();
         hasDescription = !!any;
         if (hasDescription && toggleDescBtn) {
           toggleDescBtn.classList.remove("hidden");
+        } else {
+          console.warn("[archive] description.md loaded but no language sections found:", url);
         }
         if (!(currentDescriptions[currentLang] || "").trim()) {
           if ((currentDescriptions.en || "").trim()) currentLang = "en";
           else if ((currentDescriptions.ru || "").trim()) currentLang = "ru";
           else if ((currentDescriptions.ka || "").trim()) currentLang = "ka";
         }
+        // Open description if URL has info=1 (deep link to description + language)
+        if (hasDescription && window.__openInfoOnLoad) {
+          window.__openInfoOnLoad = false;
+          // slight delay so modal image is ready
+          setTimeout(() => openDescriptionPanel(), 80);
+        }
       })
-      .catch(() => {
+      .catch((err) => {
         hasDescription = false;
         if (toggleDescBtn) toggleDescBtn.classList.add("hidden");
+        // Only log if not a simple missing file (404)
+        if (err && String(err.message || err).indexOf("404") === -1) {
+          console.warn("[archive] description load failed:", err);
+        }
       });
   }
 
@@ -168,17 +228,21 @@ document.addEventListener("DOMContentLoaded", () => {
     return new URLSearchParams(window.location.search);
   }
 
-  function buildShareUrl({ year, cat, img } = {}) {
+  function buildShareUrl({ year, cat, img, lang, info } = {}) {
     const url = new URL(window.location.href);
     url.search = "";
     if (year) url.searchParams.set("year", year);
     if (cat) url.searchParams.set("cat", cat);
     if (img) url.searchParams.set("img", img);
+    if (lang && ["en", "ru", "ka"].includes(lang)) {
+      url.searchParams.set("lang", lang);
+    }
+    if (info) url.searchParams.set("info", "1");
     return url.toString();
   }
 
-  function updateUrl({ year, cat, img } = {}) {
-    const newUrl = buildShareUrl({ year, cat, img });
+  function updateUrl({ year, cat, img, lang, info } = {}) {
+    const newUrl = buildShareUrl({ year, cat, img, lang, info });
     history.replaceState(null, "", newUrl);
   }
 
@@ -627,11 +691,18 @@ document.addEventListener("DOMContentLoaded", () => {
   document.addEventListener("keydown", (e) => {
     if (modal.classList.contains("hidden")) return;
     if (e.key === "Escape") {
-      closeModalFn();
+      // Close description first if open, otherwise close image modal
+      if (descPanel && !descPanel.classList.contains("hidden")) {
+        closeDescriptionPanel();
+      } else {
+        closeModalFn();
+      }
     } else if (e.key === "ArrowLeft") {
+      if (descPanel && !descPanel.classList.contains("hidden")) return;
       e.preventDefault();
       showImage(currentIndex - 1);
     } else if (e.key === "ArrowRight") {
+      if (descPanel && !descPanel.classList.contains("hidden")) return;
       e.preventDefault();
       showImage(currentIndex + 1);
     }
@@ -1233,6 +1304,38 @@ document.addEventListener("DOMContentLoaded", () => {
       currentLang = lang;
       localStorage.setItem(LANG_KEY, lang);
       renderDescription();
+      // Each language gets its own shareable link
+      const panelOpen = descPanel && !descPanel.classList.contains("hidden");
+      const filename = currentImages[currentIndex]
+        ? currentImages[currentIndex].split("/").pop()
+        : undefined;
+      updateUrl({
+        year: currentYearVal,
+        cat: currentCat,
+        img: filename,
+        lang: currentLang,
+        info: panelOpen || undefined,
+      });
+    });
+  }
+
+  // Copy description link (current language)
+  const copyDescLinkBtn = document.getElementById("copy-description-link");
+  const copyDescFeedback = document.getElementById("copy-description-feedback");
+  if (copyDescLinkBtn) {
+    copyDescLinkBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const filename = currentImages[currentIndex]
+        ? currentImages[currentIndex].split("/").pop()
+        : undefined;
+      const url = buildShareUrl({
+        year: currentYearVal,
+        cat: currentCat,
+        img: filename,
+        lang: currentLang,
+        info: true,
+      });
+      copyToClipboard(url, copyDescFeedback);
     });
   }
 
@@ -1294,6 +1397,16 @@ document.addEventListener("DOMContentLoaded", () => {
       const urlYear = params.get("year");
       const urlCat = params.get("cat");
       const urlImg = params.get("img");
+      const urlLang = (params.get("lang") || "").toLowerCase();
+      const urlInfo = params.get("info") === "1";
+
+      if (["en", "ru", "ka"].includes(urlLang)) {
+        currentLang = urlLang;
+        localStorage.setItem(LANG_KEY, urlLang);
+      }
+
+      // Remember if we should auto-open the description panel
+      window.__openInfoOnLoad = urlInfo;
 
       const startYear =
         urlYear && yearsMeta.some((y) => y.year === Number(urlYear))
@@ -1315,6 +1428,14 @@ document.addEventListener("DOMContentLoaded", () => {
       const urlYear = params.get("year");
       const urlCat = params.get("cat");
       const urlImg = params.get("img");
+      const urlLang = (params.get("lang") || "").toLowerCase();
+      const urlInfo = params.get("info") === "1";
+
+      if (["en", "ru", "ka"].includes(urlLang)) {
+        currentLang = urlLang;
+        localStorage.setItem(LANG_KEY, urlLang);
+      }
+      window.__openInfoOnLoad = urlInfo;
 
       const startYear =
         urlYear && years.includes(Number(urlYear))
