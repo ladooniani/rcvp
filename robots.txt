@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# Main sitemaps
+Sitemap: https://ladooniani.github.io/rcvp/sitemap.xml
+Sitemap: https://ladooniani.github.io/rcvp/portfolio/sitemap.xml
