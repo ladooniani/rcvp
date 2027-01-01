@@ -201,7 +201,7 @@
     "year": 2018,
     "hasContent": true,
     "categories": 7,
-    "images": 52
+    "images": 53
   },
   {
     "year": 2019,
@@ -250,5 +250,11 @@
     "hasContent": true,
     "categories": 4,
     "images": 43
+  },
+  {
+    "year": 2027,
+    "hasContent": false,
+    "categories": 0,
+    "images": 0
   }
 ]
